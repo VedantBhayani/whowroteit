@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whowroteit"
+version = "0.1.0"
+description = "Point at a line Claude Code wrote; see which session wrote it, the message that asked for it, and the conversation in Nessie."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+whowroteit = "whowroteit.cli:main"
+
+[tool.setuptools]
+packages = ["whowroteit"]
