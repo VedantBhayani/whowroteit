@@ -5,25 +5,20 @@
 For code Claude Code wrote, the why is the message you typed. whowroteit finds it:
 
 ```
-$ whowroteit src/cart.py:2
-line     src/cart.py:2
-code     return round(sum(i.price * i.qty for i in items), 2)
-commit   3ddf212 · 2026-11-20 14:03 UTC · Add cart total
-written by  Claude Code · Write · 2026-11-20 13:51 UTC · 11m before the commit
-session  3f2c9a1e-5b7d-4c8e-9a10-2b3c4d5e6f70
-asked by  "add a total() to cart.py that rounds to cents" (2026-11-20 13:49 UTC)
+$ whowroteit src/cart.py:19
+line     src/cart.py:19
+code     return subtotal.quantize(CENT, rounding=ROUND_HALF_UP)
+commit   c762bda · 2026-11-28 10:19 UTC · Add Cart.total() rounded to cents
+written by  Claude Code · Edit · 2026-11-28 10:19 UTC · 44s before the commit
+session  97955f22-2d21-476c-8d9e-220816e5e7c4 · add a total() method to Cart in src/cart.py. round to cents with Decimal, financ
+asked by  "add a total() method to Cart in src/cart.py. round to cents with Decimal, finance says invoices are off by a cent" (2026-11-28 10:19 UTC)
 confidence  exact
-  - a Write call wrote this exact line into src/cart.py
+  - an Edit call wrote this exact line into src/cart.py
   - only one session ever wrote it
+read it  nessie cat 49d8317e-24c2-4f90-a27c-4fe17379fb5e
 ```
 
-If you use [Nessie](https://nessielabs.com), it also finds that session in your Nessie library and prints the command to read the whole conversation:
-
-```
-read it  nessie cat <node-id>
-```
-
-(The example above is from a small made-up repo, so it shows no Nessie line.)
+That's real output, from a small repo made for the demo. The session title and the last line come from [Nessie](https://nessielabs.com): whowroteit found the session in the Nessie library, and `nessie cat` prints the whole conversation. Without Nessie you get everything else.
 
 > An unofficial companion for Nessie. Not affiliated with Nessie Labs.
 
