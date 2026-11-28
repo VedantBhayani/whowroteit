@@ -1,5 +1,9 @@
 # whowroteit
 
+
+https://github.com/user-attachments/assets/77699b12-c2f7-46a3-9a40-e92ff69c3c3c
+
+
 `git blame` tells you who changed a line. It never tells you why.
 
 For code Claude Code wrote, the why is the message you typed. whowroteit finds it:
