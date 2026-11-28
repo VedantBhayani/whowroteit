@@ -18,6 +18,18 @@ def _decode(data) -> str:
     return data
 
 
+def _relative_to(path: str, root: str):
+    """`path` relative to `root` with forward slashes, or None if it is outside
+    (including a different drive on Windows)."""
+    try:
+        rel = os.path.relpath(path, root).replace("\\", "/")
+    except ValueError:
+        return None
+    if rel == ".." or rel.startswith("../"):
+        return None
+    return rel
+
+
 def _run(runner, args, cwd):
     proc = runner(args, cwd=cwd, capture_output=True)
     return proc.returncode, _decode(proc.stdout), _decode(proc.stderr)
@@ -45,8 +57,13 @@ def blame_line(path: str, line_no: int, runner=subprocess.run) -> BlameInfo:
     if code != 0 or not root:
         raise ValueError(f"not inside a git repository: {path}")
     root = os.path.normpath(root)
-    rel_path = os.path.relpath(abspath, root).replace("\\", "/")
-    if rel_path.startswith("../"):
+    rel_path = _relative_to(abspath, root)
+    if rel_path is None:
+        # The same folder can be spelled two ways: a symlink (macOS /var is
+        # /private/var) or a Windows 8.3 short name (RUNNER~1). Compare the
+        # fully resolved spellings before giving up.
+        rel_path = _relative_to(os.path.realpath(abspath), os.path.realpath(root))
+    if rel_path is None:
         raise ValueError(f"file is outside the git work tree {root}: {path}")
 
     code, out, err = _run(
