@@ -22,7 +22,7 @@ confidence  exact
 read it  nessie cat 49d8317e-24c2-4f90-a27c-4fe17379fb5e
 ```
 
-That's real output, from a small repo made for the demo. The session title and the last line come from [Nessie](https://nessielabs.com): whowroteit found the session in the Nessie library, and `nessie cat` prints the whole conversation. Without Nessie you get everything else.
+That's real output, from a small repo made for the demo. The session title and the last line come from [Nessie](https://nessielabs.com): whowroteit found the session in the Nessie library, and `nessie cat` prints that conversation's messages. Without Nessie you get everything else.
 
 > An unofficial companion for Nessie. Not affiliated with Nessie Labs.
 
