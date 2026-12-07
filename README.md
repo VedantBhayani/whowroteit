@@ -47,6 +47,16 @@ Run it on the machine where Claude Code ran. Logs are read from `$CLAUDE_CONFIG_
 
 ## How it works
 
+```mermaid
+flowchart LR
+    Q["file:line"] --> B["git blame: line text + commit time"]
+    B --> S["Search local Claude Code logs for a Write / Edit / Bash call that wrote that exact line"]
+    S --> E["Earliest matching call + last user message before it"]
+    E --> N{"nessie CLI installed?"}
+    N -- yes --> R["Report + session link"]
+    N -- no --> R2["Report"]
+```
+
 1. `git blame` gives the line's text and its commit time.
 2. It searches your local Claude Code logs for a tool call (Write, Edit, MultiEdit, or a Bash command that writes a file) that wrote that exact line, at or before the commit.
 3. It picks the earliest such call (preferring calls that wrote to this file), and the last message you typed in that session before it: the "asked by".
